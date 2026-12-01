@@ -6,10 +6,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useSitePreferences } from "@/context/SitePreferences";
 import { useSiteContent } from "@/context/SiteContent";
 
-const copy = {
-  tr: { available: "Yeni projelere açık", slogan: ["FİKİRLERİ", "KODLA", "ÜRÜNE", "DÖNÜŞTÜR"], note: "Sadece kod değil; yaşayan dijital ürünler geliştiriyorum.", about: "Hakkımda", projects: "Projeler", experience: "Deneyim", contact: "İletişim", navigation: "Navigasyon", language: "English", viewCv: "CV'yi görüntüle", downloadCv: "İndir", socials: "Bağlantılar" },
-  en: { available: "Available for work", slogan: ["TURNING", "IDEAS", "INTO", "PRODUCTS"], note: "Not just code; I build digital products that feel alive.", about: "About", projects: "Projects", experience: "Experience", contact: "Contact", navigation: "Navigation", language: "Türkçe", viewCv: "View résumé", downloadCv: "Download", socials: "Social links" },
-};
+
 
 const tagPosition = (index) => {
   const presets = [{ top: "31%", right: "25%" }, { top: "45%", right: "31%" }, { top: "51%", left: "30%" }];
@@ -37,19 +34,19 @@ export default function HeroSection() {
   const t = content[language].hero;
   const about = content[language].about;
   const social = content[language].footer;
-  const c = copy[language];
+  const c = content[language].interface.hero;
   const fields = (t.fields || "").split(/[·,;\n]+/).map((item) => item.trim()).filter(Boolean);
 
   return <section id="anasayfa" className="creatie-showcase" aria-labelledby="hero-title">
-    <div className="showcase-wallpaper" aria-hidden="true" />
+    <div className="showcase-wallpaper" style={{ backgroundImage: `url(${JSON.stringify(content[language].appearance.heroBackground)})` }} aria-hidden="true" />
     <div className="showcase-tint" aria-hidden="true" />
-    <motion.p className="showcase-creator" initial={reduceMotion ? false : { opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>SEDANUR CEYLAN</motion.p>
+    <motion.p className="showcase-creator" initial={reduceMotion ? false : { opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>{t.firstName} {t.lastName}</motion.p>
 
     <motion.aside className="showcase-profile" initial={reduceMotion ? false : { opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .1 }}>
-      <span className="showcase-avatar"><Image src={about.image} alt={`${t.firstName} ${t.lastName}`} fill className="object-cover" sizes="67px" unoptimized={about.image.startsWith("/api/")} /></span>
+      <span className="showcase-avatar"><Image src={about.image} alt={`${t.firstName} ${t.lastName}`} fill className="object-cover" sizes="67px" unoptimized /></span>
       <div><small><i aria-hidden="true" />{c.available}</small><strong>{t.firstName} {t.lastName} — {t.role}</strong><p>{c.note}</p></div>
     </motion.aside>
-    <motion.div className="hero-cv-file" initial={reduceMotion ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .2 }}><a href="/api/cv" target="_blank" rel="noreferrer" aria-label={c.viewCv}><span className="hero-pdf-icon"><b>PDF</b></span><strong>Sedanur_Ceylan_CV.pdf</strong></a><a className="hero-cv-download" href="/api/cv?download=1" download="Sedanur-Ceylan-CV.pdf">↓ {c.downloadCv}</a></motion.div>
+    <motion.div className="hero-cv-file" initial={reduceMotion ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .2 }}><a href="/api/cv" target="_blank" rel="noreferrer" aria-label={c.viewCv}><span className="hero-pdf-icon"><b>PDF</b></span><strong>{c.cvFilename}</strong></a><a className="hero-cv-download" href="/api/cv?download=1" download="Sedanur-Ceylan-CV.pdf">↓ {c.downloadCv}</a></motion.div>
 
     <motion.div className="showcase-title" initial={reduceMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }}>
       <h1 id="hero-title">{c.slogan.map((line) => <span key={line}>{line}</span>)}</h1>
@@ -60,7 +57,7 @@ export default function HeroSection() {
     <p className="showcase-note">— {c.note}</p>
 
     <AnimatePresence>{panelOpen && <motion.aside className="showcase-panel" initial={{ opacity: 0, y: 18, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 14, scale: .97 }}>
-      <header><div><span className="mac-panel-app"><MacAppIcon app="finder" /></span><p>{c.navigation}<small>{t.role}</small></p></div><button type="button" onClick={() => setPanelOpen(false)} aria-label="Kapat"><span className="mac-close-symbol">×</span></button></header>
+      <header><div><span className="mac-panel-app"><MacAppIcon app="finder" /></span><p>{c.navigation}<small>{t.role}</small></p></div><button type="button" onClick={() => setPanelOpen(false)} aria-label={c.close}><span className="mac-close-symbol">×</span></button></header>
       <nav><a href="#hakkimda" onClick={() => setPanelOpen(false)}><i className="mac-nav-app"><MacAppIcon app="photos" /></i>{c.about}<span>01</span></a><a href="#projeler" onClick={() => setPanelOpen(false)}><i className="mac-nav-app"><MacAppIcon app="folder" /></i>{c.projects}<span>02</span></a><a href="#deneyim" onClick={() => setPanelOpen(false)}><i className="mac-nav-app"><MacAppIcon app="calendar" /></i>{c.experience}<span>03</span></a><a href="#iletisim" onClick={() => setPanelOpen(false)}><i className="mac-nav-app"><MacAppIcon app="mail" /></i>{c.contact}<span>04</span></a></nav>
       <button className="showcase-language" type="button" onClick={toggleLanguage}><span className="mac-language-symbol">🌐</span>{c.language}</button>
     </motion.aside>}</AnimatePresence>
@@ -70,7 +67,7 @@ export default function HeroSection() {
       <a href="#hakkimda" aria-label={c.about}><small className="dock-tooltip">{c.about}</small><span className="showcase-dock-icon"><MacAppIcon app="photos" /></span></a>
       <a href="#projeler" aria-label={c.projects}><small className="dock-tooltip">{c.projects}</small><span className="showcase-dock-icon"><MacAppIcon app="folder" /></span></a>
       <a href="/api/cv" target="_blank" rel="noreferrer" aria-label={c.viewCv}><small className="dock-tooltip">{c.viewCv}</small><span className="showcase-dock-icon"><MacAppIcon app="pdf" /></span></a>
-      <div className="dock-contact-item"><a href="#iletisim" aria-label={c.contact}><small className="dock-tooltip">{c.contact}</small><span className="showcase-dock-icon"><MacAppIcon app="phone" /></span></a><aside className="dock-contact-popover"><small>{language === "tr" ? "BANA ULAŞIN" : "CONTACT ME"}</small><a href={social.instagram || "https://instagram.com"} target="_blank" rel="noreferrer"><span className="contact-instagram">◎</span>Instagram<b>↗</b></a><a href={social.linkedin} target="_blank" rel="noreferrer"><span className="contact-linkedin">in</span>LinkedIn<b>↗</b></a></aside></div>
+      <div className="dock-contact-item"><a href="#iletisim" aria-label={c.contact}><small className="dock-tooltip">{c.contact}</small><span className="showcase-dock-icon"><MacAppIcon app="phone" /></span></a><aside className="dock-contact-popover"><small>{c.contactTitle}</small>{social.instagram && <a href={social.instagram} target="_blank" rel="noreferrer"><span className="contact-instagram">◎</span>Instagram<b>↗</b></a>}<a href={social.linkedin} target="_blank" rel="noreferrer"><span className="contact-linkedin">in</span>LinkedIn<b>↗</b></a></aside></div>
     </nav>
   </section>;
 }

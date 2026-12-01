@@ -70,3 +70,15 @@ Her türlü görüş ve öneriniz için benimle iletişime geçebilirsiniz:
 
 
 🔗 [LinkedIn Profilim](https://www.linkedin.com/in/sedanur-ceylan-190702/)
+
+### İçerik yönetimi
+
+- Giriş: `/admin/giris`. `.env.local` / sunucudaki `ADMIN_EMAIL` hesabının Firebase Authentication şifresini kullanın. Şifre kodda tutulmaz. Unutulduysa Firebase Console → Authentication → Users üzerinden parola sıfırlama e-postası gönderilebilir.
+- Türkçe ve İngilizce içerik ayrı düzenlenir; **Değişiklikleri kaydet** iki dili beraber Firestore'a yazar.
+- Bölüm menüsünden kimlik, metinler, projeler, galeriler, deneyim, eğitim, yayınlar, sertifikalar, arka planlar, sosyal bağlantılar ve SEO düzenlenir. **Menüler ve diğer site metinleri** slogan ve arayüz metinlerini içerir.
+- **Bölüm sırası ve görünürlük** listesindeki oklar ana sayfa sırasını değiştirir; **Sitede göster** bölümü açıp kapatır. Projeler ve diğer listelerde de ekleme, silme ve sıralama bulunur. Öne çıkan projeler listenin başında gösterilir.
+- **Taslağı önizle** yeni sekmede, yalnızca o tarayıcı oturumunda kaydedilmemiş içeriği gösterir; veritabanına yazmaz.
+- Görsel yükledikten sonra kaydedin. **CV yüklemesi hemen yayınlanır** ve iki dilde ortaktır.
+- JSON dışa/içe aktarma ve **Güncel CV içeriğini taslağa al** yayınlanan içeriği doğrudan değiştirmez; ayrıca kaydetmek gerekir.
+- Ana HTML/arama motoru metadata'sı Türkçe SEO alanlarını kullanır. Dil geçişinde sekme başlığı ve açıklama seçili dile geçer.
+- Firebase hesapları/şifreleri, güvenlik kuralları, EmailJS alıcı ayarları ve sunucu anahtarları panelden değiştirilmez; ilgili servis konsolundan yönetilir.

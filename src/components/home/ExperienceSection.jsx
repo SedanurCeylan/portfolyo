@@ -5,10 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useSitePreferences } from "@/context/SitePreferences";
 import { useSiteContent } from "@/context/SiteContent";
 
-const copy = {
-  tr: { label: "Deneyim", title: ["DENEYİMLE", "ÜRETTİĞİM DEĞER"], hint: "Detayları görmek için satıra dokun" },
-  en: { label: "Experience", title: ["VALUE BUILT", "THROUGH EXPERIENCE"], hint: "Tap a row to view details" },
-};
+
 const icons = ["💼", "🛡️", "🔎", "💻"];
 
 export default function ExperienceSection() {
@@ -16,12 +13,12 @@ export default function ExperienceSection() {
   const { content } = useSiteContent();
   const [active, setActive] = useState(0);
   const t = content[language].experience;
-  const c = copy[language];
+  const c = content[language].interface.experience;
 
   return <section id="deneyim" className="paper-experience" aria-labelledby="experience-title">
     <div className="experience-decor experience-squiggle" aria-hidden="true">∿∿</div>
     <div className="experience-decor experience-eyes" aria-hidden="true"><i /><i /></div>
-    <header className="paper-experience-header"><span><b>💼</b>{c.label}</span><h2 id="experience-title">{c.title.map((line) => <strong key={line}>{line}</strong>)}</h2><p>{c.hint}</p></header>
+    <header className="paper-experience-header"><span><b>💼</b>{t.label}</span><h2 id="experience-title">{((t.title || t.label).split("\n")).map((line) => <strong key={line}>{line}</strong>)}</h2><p>{c.hint}</p></header>
     <div className="paper-experience-list">{(t.items || []).filter(Boolean).map((item, index) => {
       const isOpen = active === index;
       return <motion.article key={`${item.company}-${index}`} className={`paper-job job-${index + 1} ${isOpen ? "is-open" : ""}`} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .06 }}>

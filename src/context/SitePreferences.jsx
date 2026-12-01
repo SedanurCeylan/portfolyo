@@ -15,7 +15,8 @@ export function SitePreferencesProvider({ children }) {
     const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     const preferredLanguage = navigator.language?.toLowerCase().startsWith("en") ? "en" : "tr";
     setTheme(savedTheme || preferredTheme);
-    setLanguage(savedLanguage || preferredLanguage);
+    const previewLanguage = new URLSearchParams(window.location.search).get("preview") === "1" ? new URLSearchParams(window.location.search).get("lang") : null;
+    setLanguage(["tr", "en"].includes(previewLanguage) ? previewLanguage : savedLanguage || preferredLanguage);
     setReady(true);
   }, []);
 

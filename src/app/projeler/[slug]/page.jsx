@@ -1,6 +1,6 @@
 import ProjectDetail from "@/components/projects/ProjectDetail";
 
-const slugs = ["aci-benek-tespiti", "iot-siber-guvenlik", "kripto-paneli", "eticaret-sistemi"];
+const slugs = ["iot-siber-guvenlik", "kripto-paneli", "eticaret-sistemi"];
 
 export function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));

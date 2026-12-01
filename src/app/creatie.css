@@ -414,3 +414,53 @@ p,.project-text,.about-notes-layout blockquote,.detail-story p { letter-spacing:
   .showcase-profile:hover strong { overflow: visible; white-space: normal; font-size: clamp(12px,1.05vw,15px); line-height: 1.25; }
   .showcase-profile:hover div > p { max-width: 300px; max-height: 72px; margin-top: 12px; line-height: 1.55; }
 }
+
+.credentials-section { padding: 72px max(24px, calc((100vw - 1120px) / 2)); background: var(--bg, #f8f5ef); color: var(--text, #242424); }
+.credentials-section header { margin-bottom: 28px; }
+.credentials-section header p { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; }
+.credentials-section h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 800; }
+.credentials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 20px; }
+.credentials-grid article { padding: 26px; border: 1px solid #8885; border-radius: 16px; background: #ffffff12; }
+.credentials-grid h3 { font-size: 19px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.credentials-grid p { margin-top: 12px; line-height: 1.75; }
+.credentials-grid time { display: block; font-size: 13px; margin-bottom: 12px; }
+.credentials-grid a { display: inline-block; margin-top: 20px; text-decoration: underline; }
+.admin-actions button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Content management workspace */
+.admin-shell { padding-top: 28px; }
+.admin-workspace { display: grid; grid-template-columns: 225px minmax(0,1fr); gap: 22px; align-items: start; }
+.admin-section-nav { display: grid; gap: 5px; position: sticky; top: 18px; }
+.admin-section-nav button { text-align: left; padding: 11px 13px; border: 1px solid transparent; border-radius: 9px; background: #ffffff70; color: #425361; font-size: 13px; cursor: pointer; }
+.admin-section-nav button[aria-current="page"] { background: #2d66d5; color: white; }
+.admin-editor-body { border: 0; padding: 20px 0 0; min-width: 0; }
+.editor-fields, .editor-list { display: grid; gap: 18px; min-width: 0; }
+.editor-field { display: grid; gap: 7px; min-width: 0; }
+.editor-field input, .editor-field textarea { box-sizing: border-box; width: 100%; min-width: 0; padding: 11px; font-size: 14px; line-height: 1.5; border: 1px solid #b6c6d5; border-radius: 8px; }
+.editor-field label, .editor-check, .editor-field small { font-size: 13px; }
+.editor-field a { overflow-wrap: anywhere; font-size: 13px; color: #245bbd; }
+.editor-item { min-width: 0; padding: 16px; border: 1px solid #c8d5df; border-radius: 10px; }
+.editor-item legend { max-width: 100%; font-size: 13px; color: #34526b; overflow-wrap: anywhere; padding: 0 7px; }
+.editor-list-heading, .editor-item-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.editor-item-actions { justify-content: flex-end; margin-top: 16px; }
+.editor-list-heading button, .editor-item-actions button, .admin-backup button { padding: 8px 12px; border: 1px solid #c0ccd8; border-radius: 7px; background: #fff; color: #284e76; font-size: 12px; cursor: pointer; }
+.editor-check { display: flex !important; align-items: center; gap: 10px; padding-block: 8px; }
+.editor-check input { width: 18px; height: 18px; }
+.editor-upload { display: grid; gap: 8px; padding: 14px; border: 1px dashed #8fa9c2; border-radius: 9px; margin-block: 12px; }
+.editor-interface { padding: 14px 0; border-bottom: 1px solid #c4d1dd; }
+.editor-interface summary, .admin-backup summary { cursor: pointer; font-size: 15px; font-weight: 600; margin-bottom: 15px; }
+.admin-backup { padding: 18px; border: 1px solid #b5c8d6; border-radius: 10px; color: #30465a; }
+.admin-backup label { margin: 15px 0; }
+.admin-actions { flex-wrap: wrap; gap: 12px; }
+.admin-actions > span { font-size: 12px; color: #425361; }
+.admin-form { min-width: 0; }
+.admin-form button:disabled { opacity: .5; cursor: not-allowed; }
+@media(max-width: 760px) {
+ .admin-shell { width: calc(100% - 20px); padding: 22px 12px; }
+ .admin-workspace { grid-template-columns: minmax(0,1fr); }
+ .admin-section-nav { position: static; grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .admin-header { flex-wrap: wrap; gap: 18px; }
+ .admin-header-actions { flex-wrap: wrap; }
+ .admin-card { padding: 16px; }
+ .admin-actions { bottom: 6px; }
+}

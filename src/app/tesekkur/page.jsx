@@ -1,18 +1,17 @@
 "use client";
+import { useSiteContent } from "@/context/SiteContent";
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { useSitePreferences } from "@/context/SitePreferences";
 
-const copy = {
-  tr: { label: "MESAJ ALINDI", title: "Teşekkürler.", text: "Mesajınız başarıyla ulaştı. En kısa sürede sizinle iletişime geçeceğim.", home: "Ana sayfaya dön", note: "Genellikle 1–2 iş günü içinde yanıtlıyorum." },
-  en: { label: "MESSAGE RECEIVED", title: "Thank you.", text: "Your message has arrived successfully. I'll get back to you as soon as possible.", home: "Return home", note: "I usually reply within 1–2 business days." },
-};
+
 
 export default function ThankYouPage() {
   const { language } = useSitePreferences();
   const reduceMotion = useReducedMotion();
-  const t = copy[language];
+  const { content } = useSiteContent();
+  const t = content[language].interface.thanks;
 
   return <main className="success-page">
     <div className="success-grid" aria-hidden="true" />
